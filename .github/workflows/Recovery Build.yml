@@ -251,7 +251,7 @@ jobs:
     - name: Set swap space
       uses: pierotofy/set-swap-space@master
       with:
-        swap-size-gb: 12
+        swap-size-gb: 16
 
     - name: Build recovery image
       env:
@@ -262,7 +262,9 @@ jobs:
         source build/envsetup.sh
         export ALLOW_MISSING_DEPENDENCIES=true
         lunch "$LUNCH_TARGET"
-        make "$BUILD_GOAL" -j"$(nproc --all)"
+        free -g
+        df -h .
+        make "$BUILD_GOAL" -j2
 
     - name: Collect build artifacts
       env:
